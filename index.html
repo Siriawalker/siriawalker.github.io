@@ -256,7 +256,7 @@
 
   .jump {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     border-top: 2px solid var(--ink);
     border-left: 2px solid var(--ink);
     margin-block: clamp(34px, 6vw, 64px);
@@ -625,6 +625,11 @@
     margin-bottom: clamp(26px, 4vw, 44px);
   }
   .haupt-reihe .section-desc { margin: -2px 0 clamp(18px, 2.4vw, 26px); }
+  .buehnenfoto {
+    margin: 0 0 clamp(20px, 3vw, 34px);
+    width: calc(2 * min(calc((100cqw - clamp(20px, 3vw, 34px)) / 2), calc(min(78vh, 780px) * 9 / 16)) + clamp(20px, 3vw, 34px));
+  }
+  .buehnenfoto img { display: block; width: 100%; height: auto; }
   .haupt-paar {
     display: grid;
     grid-template-columns: repeat(2, min(calc((100cqw - clamp(20px, 3vw, 34px)) / 2), calc(min(78vh, 780px) * 9 / 16)));
@@ -1070,6 +1075,35 @@
   }
   .foot-inner a { text-decoration: none; }
   :root.start-page footer { display: none; }
+
+  /* ---------- Theater ---------- */
+  .stueck-block {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: clamp(20px, 4vw, 56px);
+    align-items: start;
+    margin-bottom: clamp(40px, 7vw, 80px);
+  }
+  .stueck-block .section-desc { max-width: 60ch; }
+  .stueck-block .facts { margin: 0; }
+  .stueck-foto { margin: 0 0 clamp(18px, 2.4vw, 26px); grid-column: 1 / -1; }
+  /* Plakat (hoch) und Bühnenfoto (quer) gleich hoch nebeneinander */
+  .stueck-bilder {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: var(--spalten, 1413fr 2787fr);
+    gap: clamp(12px, 2vw, 20px);
+    align-items: start;
+  }
+  .stueck-bilder .stueck-foto { margin: 0; grid-column: auto; }
+  @media (max-width: 720px) {
+    .stueck-bilder { grid-template-columns: 1fr; }
+  }
+  .stueck-foto img { display: block; width: 100%; height: auto; }
+  .stueck-link { display: inline-block; margin-top: 1em; font-family: var(--mono); font-size: 13px; letter-spacing: .04em; }
+  @media (max-width: 720px) {
+    .stueck-block { grid-template-columns: 1fr; }
+  }
   .foot-inner a:hover { color: var(--accent); }
 
   @media (prefers-reduced-motion: reduce) {
@@ -1151,8 +1185,9 @@
     <a class="brand" href="#start">Siria Walker<span>.</span></a>
     <nav class="pages" aria-label="Hauptnavigation">
       <a href="#start">Start</a>
-      <a href="#fotografie">Fotografie</a>
       <a href="#video">Video</a>
+      <a href="#theater">Theater</a>
+      <a href="#fotografie">Fotografie</a>
       <a href="#ueber-mich">Über mich</a>
     </nav>
   </div>
@@ -1171,13 +1206,17 @@
 
     <div class="wrap">
       <nav class="jump" aria-label="Bereiche">
-        <a href="#fotografie">
-          <strong>Fotografie</strong>
-          <span class="jump-note">3 Galerien</span>
-        </a>
         <a href="#video">
           <strong>Video</strong>
           <span class="jump-note">16 Arbeiten</span>
+        </a>
+        <a href="#theater">
+          <strong>Theater</strong>
+          <span class="jump-note">4 Stücke</span>
+        </a>
+        <a href="#fotografie">
+          <strong>Fotografie</strong>
+          <span class="jump-note">3 Galerien</span>
         </a>
       </nav>
     </div>
@@ -1308,7 +1347,6 @@
   <section class="page" id="page-video" aria-labelledby="t-video">
     <div class="wrap page-head">
       <h1 class="big" id="t-video">Video</h1>
-      <p class="lead">Vom Imagefilm bis zum Social-Clip: Konzept, Dreh und Schnitt. Formate, die dort funktionieren, wo sie ausgespielt werden.</p>
     </div>
 
     <div class="wrap">
@@ -1322,6 +1360,9 @@
           <p><strong class="stueck">Mamamorphose</strong> – Die Kühlschränke surren. Sie kühlen und halten frisch, was irgendwann hineingelegt wurde. Chronisches bleibt haften, anderes glänzt weiter. Es wird hergerichtet und aufgetischt.</p>
           <p>Das Stück handelt von Mutter-Tochter-Beziehungen. Das Video gibt dem Raum eine weitere Ebene: Die Bühne wird zum privaten Innenleben, das von aussen beobachtet wird. Die Projektion erweitert die Spielmöglichkeiten des Ensembles und ist ein wichtiger Teil der Dramaturgie.</p>
         </div>
+        <figure class="buehnenfoto">
+          <img src="img/mamamorphose-buehne.jpg" alt="Bühne von «Mamamorphose»: drei Kühlschränke mit Blumen und Geschirr, eine Darstellerin im Fellmantel lehnt an einem davon, im Fenster dahinter die Projektion eines Gesichts." width="1195" height="857" loading="lazy">
+        </figure>
         <div class="haupt-paar">
           <div class="haupt-clip">
             <div class="frame">
@@ -1539,6 +1580,127 @@
   </section>
 
 
+  <!-- ============ THEATER ============ -->
+  <section class="page" id="page-theater" aria-labelledby="t-theater">
+    <div class="wrap page-head">
+      <h1 class="big" id="t-theater">Theater</h1>
+      <p class="lead">Auf der Bühne, daneben und dahinter: Spiel, Bühnenbild, Choreografie und Videotechnik.</p>
+    </div>
+
+    <div class="wrap">
+      <div class="section-label"><span class="eyebrow">Mamamorphose</span></div>
+      <div class="stueck-block">
+        <div class="stueck-bilder">
+        <figure class="stueck-foto">
+          <img src="img/mamamorphose-plakat.jpg" alt="Plakat von «Mamamorphose»: vier Darstellerinnen in historischen Kostümen beugen sich über einen gedeckten Tisch, violett eingefärbt, der Titel aus gelben Spaghetti geschrieben." width="1413" height="2000" loading="lazy">
+        </figure>
+        <figure class="stueck-foto">
+          <img src="img/mamamorphose-buehne.jpg" alt="Bühne von «Mamamorphose»: drei Kühlschränke mit Blumen und Geschirr, eine Darstellerin im Fellmantel lehnt an einem davon, im Fenster dahinter die Projektion eines Gesichts." width="1195" height="857" loading="lazy">
+        </figure>
+        </div>
+        <div class="section-desc">
+          <p><strong class="stueck">Mamamorphose</strong> – Die Kühlschränke surren. Sie kühlen und halten frisch, was irgendwann hineingelegt wurde. Chronisches bleibt haften, anderes glänzt weiter. Es wird hergerichtet und aufgetischt.</p>
+          <p>Das Stück handelt von Mutter-Tochter-Beziehungen. Das Video gibt dem Raum eine weitere Ebene: Die Bühne wird zum privaten Innenleben, das von aussen beobachtet wird. Die Projektion erweitert die Spielmöglichkeiten des Ensembles und ist ein wichtiger Teil der Dramaturgie.</p>
+          <a class="stueck-link" href="#video">Projektionen und Ausschnitt der Recherchen →</a>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Rolle</dt><dd>Ensemble, Videotechnik und Produktion</dd></div>
+          <div class="fact"><dt>Rahmen</dt><dd>Bachelor-Diplomprojekt Theaterpädagogik von Luise Winter, ZHdK</dd></div>
+          <div class="fact"><dt>Ort</dt><dd>Gessnerallee Zürich</dd></div>
+          <div class="fact"><dt>Aufführungen</dt><dd>11. und 12. Dezember 2026</dd></div>
+          <div class="fact"><dt>Team</dt><dd>Mit Anna Schöb, Gigi Schöb, Siria Walker, Delphina Fuchs<br>Regie: Luise Winter<br>Dramaturgie: Rosalie Kirchner<br>Outside Eye and Ear: Lara Moser<br>Szenografie: Frieda Gynsin und Iva Contin<br>Musik: Carlotta Rosenthal</dd></div>
+        </dl>
+      </div>
+
+      <div class="section-label"><span class="eyebrow">…Und dann setzt das Orchester ein</span></div>
+      <div class="stueck-block">
+        <div class="stueck-bilder" style="--spalten: 816fr 1500fr">
+        <figure class="stueck-foto">
+          <img src="img/orchester-plakat.jpg" alt="Plakat von «…Und dann setzt das Orchester ein»: eine Darstellerin mit langen Haaren und dunklem Sakko tanzt mit ausgebreiteten Armen vor orange leuchtenden Stoffbahnen." width="1260" height="1545" loading="lazy">
+        </figure>
+        <figure class="stueck-foto">
+          <img src="img/orchester-buehne.jpg" alt="Szene aus «…Und dann setzt das Orchester ein»: eine Darstellerin im dunklen Mantel mit hellblauem Tüll beugt sich in einem tiefen Ausfallschritt zwischen die Cellistinnen des Orchesters." width="2000" height="1333" loading="lazy">
+        </figure>
+        </div>
+        <div class="section-desc">
+          <p><strong class="stueck">…Und dann setzt das Orchester ein</strong><br>Wenn die Katze schon am Fenstersims wartet,<br>wenn der Regen einsetzt beim Spaziergang mit dem Vater,<br>wenn «Good Game» auf dem Bildschirm erscheint,<br>wenn die gute Freundin das Geschenk lange anschaut,<br>oder wenn die letzten Herztöne verstummen…<br>…dann setzt das Orchester ein.</p>
+          <p>Das Bühne Aarau Ensemble und ASTOR Orchester und Chor spannen zusammen zu einem konzertanten Erzählabend der besonderen Art. Neun Erzähler:innen und 70 Musiker:innen laden ein zu einem Abend des Teilens und Zuhörens. «… und dann setzt das Orchester ein» spricht mehrere Sprachen: Deutsch, Englisch, Türkisch, Gebärdensprache und Musikalisch.</p>
+          <p>Das ASTOR besteht aus dem Sinfonieorchester und dem Chor und zählt heute über siebzig musikalisch begabte und begeisterte junge Berufstätige, Student:innen und Gymnasiast:innen und bringt Orchester- und Vokalwerke aus der Klassik und der Unterhaltungsmusik zur Aufführung. Das ASTOR hat sich in der Region Aarau mit seinem engagierten Musizieren und einer grossen Lust auf spielerische Konzertformate, etwa Familienkonzerte oder szenische Konzerte, einen Namen gemacht.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Rolle</dt><dd>Ensemble</dd></div>
+          <div class="fact"><dt>Mit</dt><dd>Bühne Aarau Ensemble, Astor Orchester und Chor</dd></div>
+          <div class="fact"><dt>Ort</dt><dd>Alte Reithalle, Aarau</dd></div>
+          <div class="fact"><dt>Aufführungen</dt><dd>2. und 3. Juni 2026</dd></div>
+        </dl>
+      </div>
+
+      <div class="section-label"><span class="eyebrow">Flirren</span></div>
+      <div class="stueck-block">
+        <div class="stueck-bilder" style="--spalten: 1499fr 1499fr 667fr">
+        <figure class="stueck-foto">
+          <img src="img/flirren-01.jpg" alt="Ein Tänzer mit offener gelber Weste streckt sich unter violettem Licht, darüber das Lichtgerüst der Bühne." width="1234" height="823" loading="lazy">
+        </figure>
+        <figure class="stueck-foto">
+          <img src="img/flirren-03.jpg" alt="Eine Darstellerin liegt in Strickstoff und Schnüren am Boden und hält Fäden über ihr Gesicht." width="1234" height="823" loading="lazy">
+        </figure>
+        <figure class="stueck-foto">
+          <img src="img/flirren-05.jpg" alt="Ein Darsteller mit Schweissbrille und Tarnmuster-Hemd steht breitbeinig, im Hintergrund weitere Tänzerinnen unter violettem Licht." width="600" height="900" loading="lazy">
+        </figure>
+        </div>
+        <div class="stueck-bilder" style="--spalten: 667fr 1499fr 1499fr">
+        <figure class="stueck-foto">
+          <img src="img/flirren-02.jpg" alt="Eine Tänzerin in einem zerrissenen Strickkleid und rosa Rock bewegt sich mit geschlossenen Augen durch den Raum." width="991" height="1486" loading="lazy">
+        </figure>
+        <figure class="stueck-foto">
+          <img src="img/flirren-04.jpg" alt="Eine Darstellerin in schwarzer Schutzweste hebt beide Hände, im Hintergrund eine zweite in einem durchsichtigen gepunkteten Kleid." width="1486" height="991" loading="lazy">
+        </figure>
+        <figure class="stueck-foto">
+          <img src="img/flirren-06.jpg" alt="Ein Darsteller im Tarnmuster-Hemd liegt mit geschlossenen Augen auf Kunstrasen und Schnüren." width="1234" height="823" loading="lazy">
+        </figure>
+        </div>
+        <div class="section-desc">
+          <p><strong class="stueck">Flirren</strong> (flirten &amp; irren) mit Cie. WILD LIFE – In einer postapokalyptischen Wüstenlandschaft müssen sieben junge Menschen nach einem tiefen Einschnitt in ihr Leben neu zueinanderfinden. Der Härte der Welt begegnen sie mit stoischer Zärtlichkeit und Fürsorge.</p>
+          <p>Das Stück fragt nach Eigenständigkeit, Zugehörigkeit und gemeinsamer Freiheit. Tanz, Text und Ton werden zu einem Rave – ein Aufatmen nach der Pandemie und ein Stück Hoffnung auf die Zukunft.</p>
+          <p>Cie. WILD LIFE ist eine freie Nachwuchskompanie für zeitgenössischen Tanz. Etablierte Bühnenkünstler:innen arbeiten mit einem jungen Ensemble zwischen 16 und 24 Jahren auf allen Ebenen der Produktion zusammen.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Kompanie</dt><dd>Cie. WILD LIFE</dd></div>
+          <div class="fact"><dt>Rolle</dt><dd>Ensemble, Mitgestaltung bei Bühnenbild und Choreografie</dd></div>
+          <div class="fact"><dt>Ort</dt><dd>Tanzhaus Zürich, Koproduktion</dd></div>
+          <div class="fact"><dt>Jahr</dt><dd>2023</dd></div>
+          <div class="fact"><dt>Team</dt><dd>Regie: Anja Lina Egli<br>Choreografie: Reut Nahum<br>Dramaturgie: Mona De Weerdt<br>Text: Katja Brunner<br>Bühne und Kostüme: Rocco Schira<br>Musik: Serafina Ndlovu / DJ NDLOVU</dd></div>
+        </dl>
+      </div>
+
+      <div class="section-label"><span class="eyebrow">Schillern</span></div>
+      <div class="stueck-block">
+        <div class="stueck-bilder" style="--spalten: 667fr 1365fr 1500fr">
+        <figure class="stueck-foto">
+          <img src="img/schillern-01.jpg" alt="Eine Darstellerin mit Fellstola, Tüllrock und Stiefeln schreit auf einem Podest in ein Megafon." width="1333" height="2000" loading="lazy">
+        </figure>
+        <figure class="stueck-foto">
+          <img src="img/schillern-02.jpg" alt="Eine Tänzerin in weisser Satinbluse und blauen Boxershorts lehnt sich auf einem Bein weit zurück, einen Arm hoch gestreckt." width="2000" height="1465" loading="lazy">
+        </figure>
+        <figure class="stueck-foto">
+          <img src="img/schillern-03.jpg" alt="Zwei Darstellerinnen auf einem Podest vor einer Holzwand: eine in blauer Lackweste stützt die andere, die einen Akkubohrer hochhält." width="2000" height="1333" loading="lazy">
+        </figure>
+        </div>
+        <div class="section-desc">
+          <p><strong class="stueck">Schillern</strong> – Eine Annäherung an die Entfremdung, mit Cie. WILD LIFE – Ein Tauchgang ins Unterbewusste und in die Frage, wie es unsere Beziehungen zueinander prägt. Sieben Kreaturen bewegen sich durch einen schillernden Bühnenraum.</p>
+          <p>Tanz, Text und Ton fliessen ineinander, irgendwo zwischen archaischen Abgründen und humorvoller Leichtigkeit.</p>
+        </div>
+        <dl class="facts">
+          <div class="fact"><dt>Kompanie</dt><dd>Cie. WILD LIFE</dd></div>
+          <div class="fact"><dt>Rolle</dt><dd>Ensemble, Mitgestaltung Regie</dd></div>
+          <div class="fact"><dt>Ort</dt><dd>Tanzhaus Zürich, Koproduktion</dd></div>
+          <div class="fact"><dt>Jahr</dt><dd>2022</dd></div>
+          <div class="fact"><dt>Team</dt><dd>Regie: Anja Lina Egli<br>Choreografie: Reut Nahum<br>Dramaturgie: Mona De Weerdt<br>Text: Judith Keller<br>Ausstattung: Rocco Schira<br>Musik: Luca Magni</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ ÜBER MICH ============ -->
   <section class="page" id="page-ueber-mich" aria-labelledby="t-about">
     <div class="wrap page-head">
@@ -1606,6 +1768,7 @@
       "start":       { el: "page-start",       label: "Start" },
       "fotografie":  { el: "page-fotografie",  label: "Fotografie" },
       "video":       { el: "page-video",       label: "Video" },
+      "theater":     { el: "page-theater",     label: "Theater" },
       "ueber-mich":  { el: "page-ueber-mich",  label: "Über mich" }
     };
 
