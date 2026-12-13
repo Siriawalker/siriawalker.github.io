@@ -1,0 +1,2046 @@
+<!doctype html>
+<html lang="de" class="gesperrt">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#161514">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Portfolio von Siria Walker – Fotografie und Video.">
+<meta name="author" content="Siria Walker">
+<meta name="copyright" content="© 2026 Siria Walker">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<!-- Vorschau beim Teilen in Social Media und Messengern -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Siria Walker — Portfolio">
+<meta property="og:description" content="Ich fotografiere und drehe Filme.">
+<meta property="og:image" content="https://siria-walker.netlify.app/img/foto-08.jpg">
+<meta property="og:url" content="https://siria-walker.netlify.app/">
+<meta name="twitter:card" content="summary_large_image">
+<title>Siria Walker Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Instrument+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
+<style>
+  /* Die ganze Seite läuft dunkel: warmes Anthrazit statt Grünschwarz,
+     Akzent in gedämpftem Apricot statt Blau. */
+  :root {
+    color-scheme: dark;
+    --paper:      #161514;
+    --paper-2:    #211F1D;
+    --ink:        #EDE9E2;
+    --muted:      #A39D94;
+    --rule:       #3A3733;
+    --accent:     #E2A877;
+    --on-accent:  #161514;
+
+    /* Apricottöne für die Spur hinter dem Zeiger */
+    --spur-a:     #E2A877;
+    --spur-b:     #4A3626;
+
+    --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+    --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+    --mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+    --gutter: clamp(18px, 5vw, 64px);
+    --maxw: 1180px;
+  }
+
+  /* ---------- Cursor ----------
+     Immer ein apricotfarbener Punkt, über allem Klickbaren deutlich grösser.
+     Der dunkle Ring hält ihn auf hellen Bildern lesbar.
+     Nur für Mausbedienung — Touchgeräte bekommen ihren eigenen Zeiger. */
+  @media (hover: hover) and (pointer: fine) {
+    body {
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7" fill="%23E2A877" stroke="%23161514" stroke-width="2"/></svg>') 12 12, auto;
+    }
+    a, button, summary, .shot, [role="button"] {
+      cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="34" height="34" viewBox="0 0 34 34"><circle cx="17" cy="17" r="12.5" fill="%23E2A877" stroke="%23161514" stroke-width="2.4"/></svg>') 17 17, pointer;
+    }
+  }
+
+  /* Spur hinter dem Zeiger: weiche apricotfarbene Flecken, die dem Zeiger
+     nachfliessen — wie eine Schliere im Bildschirm. Sie liegt HINTER dem
+     Inhalt, damit Text und Bilder scharf bleiben, und ist nur während der
+     Bewegung da. */
+  #schweif {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity .6s ease;
+  }
+  #schweif.is-on { opacity: 1; }
+  #schweif b {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: block;
+    border-radius: 50%;
+    opacity: var(--o);
+    will-change: translate;
+  }
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    #schweif { display: none; }
+  }
+
+  * { box-sizing: border-box; }
+
+  html { background: var(--paper); }
+
+  body {
+    margin: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  ::selection { background: var(--accent); color: var(--on-accent); }
+
+  :focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  /* Auf farbigen Flächen wäre ein Akzent-Ring unsichtbar */
+  .contact :focus-visible,
+  nav.pages a[aria-current="page"]:focus-visible {
+    outline-color: var(--on-accent);
+  }
+
+  /* Sprungmarke für Tastatur und Screenreader */
+  .skip {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 80;
+    background: var(--accent);
+    color: var(--on-accent);
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 10px 16px;
+    text-decoration: none;
+    transition: top .15s ease;
+  }
+  .skip:focus { top: 12px; }
+
+  .wrap {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* ---------- top bar ---------- */
+
+  .bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--paper);
+    border-bottom: 2px solid var(--ink);
+  }
+  .bar-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px 40px;
+    padding-block: 14px;
+  }
+  .brand {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 118, "wght" 800;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    text-decoration: none;
+    margin-right: auto;
+  }
+  .brand span { color: var(--accent); }
+
+  nav.pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 22px;
+  }
+  nav.pages a {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1.5px solid transparent;
+    transition: background .12s linear, color .12s linear, border-color .12s linear;
+  }
+  nav.pages a:hover { border-color: var(--ink); }
+  nav.pages a[aria-current="page"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  /* ---------- page scaffolding ---------- */
+
+  .page { display: none; }
+  .page.is-on { display: block; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  h1.big {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 122, "wght" 850;
+    font-size: clamp(44px, 11vw, 132px);
+    line-height: 0.88;
+    letter-spacing: -0.035em;
+    text-transform: uppercase;
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1.big em {
+    font-style: normal;
+    color: var(--accent);
+  }
+
+  .page-head {
+    padding-block: clamp(36px, 7vw, 72px) clamp(24px, 4vw, 40px);
+    display: grid;
+    gap: 18px;
+  }
+  .page-head p.lead {
+    margin: 0;
+    max-width: 56ch;
+    font-size: clamp(17px, 2vw, 21px);
+    color: var(--muted);
+  }
+
+  /* ---------- home ---------- */
+
+  .hero {
+    padding-block: clamp(44px, 9vw, 104px) clamp(30px, 5vw, 56px);
+  }
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1.5px solid var(--ink);
+    padding: 4px 10px;
+  }
+  .tag.fill { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+  .hero-sub {
+    margin: 26px 0 0;
+    max-width: 48ch;
+    font-size: clamp(18px, 2.2vw, 23px);
+    line-height: 1.4;
+  }
+
+  .jump {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    border-top: 2px solid var(--ink);
+    border-left: 2px solid var(--ink);
+    margin-block: clamp(34px, 6vw, 64px);
+  }
+  .jump a {
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 22px 20px 26px;
+    text-decoration: none;
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    background: var(--paper);
+    transition: background .12s linear, color .12s linear;
+  }
+  .jump a:hover { background: var(--accent); color: var(--on-accent); }
+  .jump a:hover .jump-note { color: var(--on-accent); }
+  .jump strong {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 118, "wght" 800;
+    font-size: clamp(17px, 2.2vw, 24px);
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    /* Die Titel stehen einzeilig, damit die Kacheln gleich hoch bleiben. */
+    white-space: nowrap;
+  }
+  .jump-note { font-family: var(--mono); font-size: 12px; color: var(--muted); }
+
+  @media (max-width: 720px) {
+    .jump { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- work rows ---------- */
+
+  .works {
+    border-top: 2px solid var(--ink);
+    margin-bottom: clamp(40px, 8vw, 88px);
+  }
+  .work {
+    display: grid;
+    grid-template-columns: 250px 1fr auto;
+    gap: 8px 28px;
+    align-items: start;
+    padding-block: 24px;
+    border-bottom: 1.5px solid var(--rule);
+    text-decoration: none;
+    transition: padding-inline .14s ease, background .12s linear, color .12s linear;
+  }
+  a.work:hover {
+    background: var(--accent);
+    color: var(--on-accent);
+    padding-inline: 16px;
+  }
+  a.work:hover .work-meta,
+  a.work:hover .work-desc { color: var(--on-accent); }
+  a.work:hover .arrow { transform: translateX(6px); }
+
+  .work-meta {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: grid;
+    gap: 3px;
+    padding-top: 6px;
+  }
+  /* Teaserbild statt Meta-Spalte */
+  .work-media {
+    display: block;
+    align-self: center;
+  }
+  .work-media img {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+  }
+  .work-title {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 116, "wght" 750;
+    font-size: clamp(24px, 4vw, 42px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    text-transform: uppercase;
+    margin: 0 0 8px;
+  }
+  .work-desc {
+    margin: 0;
+    max-width: 52ch;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+  .arrow {
+    font-family: var(--display);
+    font-size: 26px;
+    line-height: 1;
+    padding-top: 8px;
+    transition: transform .14s ease;
+  }
+  .flag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1.5px solid currentColor;
+    padding: 2px 7px;
+    margin-left: 10px;
+    vertical-align: middle;
+  }
+
+
+  @media (max-width: 720px) {
+    .work { grid-template-columns: 1fr auto; }
+    .work-meta { grid-column: 1 / -1; padding-top: 0; }
+    .work-media { grid-column: 1 / -1; max-width: 320px; }
+  }
+
+  /* ---------- Projekt-Detailseite ---------- */
+
+  .zurueck {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+  }
+  .zurueck a { color: var(--muted); text-decoration: none; }
+  .zurueck a:hover { color: var(--accent); }
+
+  .prose h2 {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 112, "wght" 700;
+    font-size: clamp(19px, 2.2vw, 26px);
+    line-height: 1.1;
+    text-transform: uppercase;
+    letter-spacing: -0.015em;
+    margin: 34px 0 12px;
+  }
+  .prose h2:first-child { margin-top: 0; }
+
+  .cta {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    padding: 12px 18px;
+    margin: 4px 0 8px;
+    transition: background .12s linear, color .12s linear, border-color .12s linear;
+  }
+  .cta:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  /* Der ganze Screen am Stueck: schmale Spalte, damit die Seite lesbar
+     bleibt und nicht bildschirmfuellend nach unten laeuft. */
+  .design {
+    margin: 0 auto clamp(40px, 8vw, 88px);
+    max-width: 640px;
+    border: 2px solid var(--ink);
+    background: var(--paper-2);
+  }
+  /* Ein querformatiger Screen braucht Breite statt der schmalen Spalte. */
+  /* Der Querformat-Screen bringt seinen eigenen Rahmen mit (Fensterleiste),
+     deshalb hier kein zweiter drumherum. */
+  .design.breit {
+    max-width: 980px;
+    border: 0;
+    background: transparent;
+  }
+  .design.breit figcaption { padding-inline: 0; }
+  .design img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .design figcaption {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-top: 1.5px solid var(--rule);
+    padding: 10px 14px;
+  }
+
+  /* ---------- video players ---------- */
+
+  .section-label {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin: clamp(30px, 5vw, 52px) 0 16px;
+  }
+  .section-label .eyebrow { white-space: nowrap; }
+  /* Kurzbeschreibung unter dem Abschnittstitel */
+  .section-desc {
+    margin: -2px 0 clamp(18px, 2.4vw, 26px);
+    max-width: 60ch;
+    color: var(--muted);
+    font-size: 15.5px;
+  }
+  .section-label::after {
+    content: "";
+    flex: 1;
+    height: 2px;
+    background: var(--ink);
+  }
+
+  .players {
+    display: grid;
+    align-items: start;
+    gap: clamp(20px, 3vw, 34px);
+    margin-bottom: clamp(30px, 5vw, 56px);
+  }
+  .players.landscape { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  .players.vertical  { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  /* Steht nur ein Video in der Reihe, soll es nicht die ganze Breite fuellen. */
+  .players.einzeln   { grid-template-columns: minmax(0, 640px); }
+  .players.vertical.einzeln { grid-template-columns: minmax(0, 380px); }
+
+  /* Auf «Video» stehen die Gruppen (Projektion, SwissSkills, Dokumentation, SAFOS, deepico)
+     weiter auseinander, damit sie klar als eigene Abschnitte lesbar sind.
+     Nur Titel, die auf eine Videoreihe folgen — der erste behaelt seinen
+     normalen Abstand zum Einleitungstext. */
+  #page-video .players + .section-label {
+    margin-top: clamp(106px, calc(9vw + 40px), 156px);
+  }
+
+  .player {
+    /* Ohne Rahmen und Grundflaeche: nur Bild und Titel darunter. */
+    display: grid;
+    grid-template-rows: auto auto;
+    align-content: start;
+  }
+  .player .frame {
+    position: relative;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    background: var(--paper-2);
+  }
+  .player.is-live .frame { background: #000; }
+  .frame .poster {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    gap: 10px;
+    align-content: center;
+    text-decoration: none;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 9px,
+      color-mix(in srgb, var(--accent) 20%, transparent) 9px 11px
+    );
+    transition: background-color .12s linear, color .12s linear;
+  }
+  .frame .poster:hover { background-color: var(--accent); color: var(--on-accent); }
+  .frame .poster .play {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 120, "wght" 850;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1;
+    color: var(--accent);
+    border: 2px solid currentColor;
+    width: 1.9em;
+    height: 1.9em;
+    display: grid;
+    place-items: center;
+  }
+  .frame .poster:hover .play { color: var(--on-accent); }
+  .frame .poster .play-note {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .frame .poster:hover .play-note { color: var(--on-accent); }
+  /* Ladeanzeige: farbige und graue Striche, die nach rechts wandern,
+     solange der Player noch laedt. */
+  .frame .lade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 6px;
+    z-index: 2;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--accent) 0 10px,
+      var(--rule) 10px 20px
+    );
+    background-size: 20px 100%;
+    animation: lade-lauf .5s linear infinite;
+  }
+  @keyframes lade-lauf {
+    from { background-position: 0 0; }
+    to   { background-position: 20px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .frame .lade { animation: none; opacity: .6; }
+  }
+
+  .players.landscape .frame { aspect-ratio: 16 / 9; }
+  .players.vertical .frame  { aspect-ratio: 4 / 5; }
+  /* Instagram-Videos im Querformat: Rahmen auf 16:9, damit unter dem Bild
+     keine Likes- und Kommentarleiste sichtbar wird. */
+  .players.vertical .player.quer .frame { aspect-ratio: 16 / 9; }
+  /* Eigene Clips im Hochformat (9:16), direkt von der Website abgespielt */
+  .players.hochkant { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 640px) {
+    .players.hochkant { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .players.hochkant .frame { aspect-ratio: 9 / 16; }
+  /* Vorschaubild als Knopf: Klick öffnet die Grossansicht */
+  .clip {
+    position: absolute;
+    inset: 0;
+    padding: 0;
+    border: 0;
+    background: #000;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+  }
+  .clip img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity .15s linear;
+  }
+  .clip .play {
+    position: relative;
+    font-family: var(--display);
+    font-variation-settings: "wdth" 120, "wght" 850;
+    font-size: clamp(22px, 3vw, 34px);
+    line-height: 1;
+    width: 1.9em;
+    height: 1.9em;
+    display: grid;
+    place-items: center;
+    border: 2px solid currentColor;
+    background: color-mix(in srgb, var(--paper) 55%, transparent);
+    transition: background-color .12s linear, color .12s linear;
+  }
+  .clip:hover img { opacity: .8; }
+  .clip:hover .play { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+  /* Beschreibung oben, darunter zwei grosse Videos gleich gross nebeneinander */
+  .haupt-reihe {
+    container-type: inline-size;
+    margin-bottom: clamp(26px, 4vw, 44px);
+  }
+  .haupt-reihe .section-desc { margin: -2px 0 clamp(18px, 2.4vw, 26px); }
+  .haupt-paar {
+    display: grid;
+    grid-template-columns: repeat(2, min(calc((100cqw - clamp(20px, 3vw, 34px)) / 2), calc(min(78vh, 780px) * 9 / 16)));
+    gap: clamp(20px, 3vw, 34px);
+    align-items: start;
+  }
+  .haupt-paar .haupt-clip,
+  .haupt-paar .haupt-neben { width: 100%; margin: 0; }
+  .haupt-neben .frame { aspect-ratio: 9 / 16; }
+  .section-desc p { margin: 0 0 .8em; }
+  .section-desc p:last-child { margin-bottom: 0; }
+  .section-desc .stueck {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 110, "wght" 700;
+    color: var(--ink);
+    letter-spacing: .01em;
+  }
+
+  /* Grosses Video über den vier Recherchen */
+  .haupt-clip {
+    display: grid;
+    gap: 0;
+    width: min(100%, calc(min(82vh, 820px) * 9 / 16));
+    margin-bottom: clamp(26px, 4vw, 44px);
+  }
+  .haupt-clip .frame {
+    position: relative;
+    aspect-ratio: 9 / 16;
+    overflow: hidden;
+    background: #000;
+  }
+  .haupt-clip video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  .haupt-clip .clip.laeuft video { display: block; }
+  .haupt-clip .clip.laeuft img { display: none; }
+  .haupt-clip .clip .play { font-size: clamp(28px, 4vw, 44px); }
+  .haupt-clip .clip.laeuft .play { opacity: 0; transition: opacity .15s linear; }
+  .haupt-clip .clip.laeuft:hover .play,
+  .haupt-clip .clip.laeuft:focus-visible .play { opacity: 1; }
+
+  /* ---------- Grossansicht für eigene Videos ---------- */
+  .kino {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    background: transparent;
+    color: var(--ink);
+  }
+  .kino::backdrop { background: rgba(10, 10, 9, .94); }
+  .kino[open] {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+  }
+  .kino-buehne {
+    grid-column: 2;
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .kino-medium {
+    --platz-h: calc(100dvh - 120px);
+    --platz-b: calc(100vw - 2 * (48px + 2 * clamp(8px, 3vw, 40px)));
+    display: grid;
+    place-items: center;
+    max-width: 100%;
+  }
+  .kino-medium video {
+    display: block;
+    max-width: 100%;
+    max-height: var(--platz-h);
+    width: auto;
+    height: auto;
+    aspect-ratio: 9 / 16;
+    background: #000;
+  }
+  /* YouTube: 16:9, so gross wie Höhe und Breite es zulassen */
+  .kino-medium.yt {
+    width: min(var(--platz-b), var(--platz-h) * 16 / 9, 1400px);
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .kino-medium.yt iframe { width: 100%; height: 100%; border: 0; display: block; }
+  /* Instagram: höchstens 540 px breit (mehr lässt Instagram nicht zu).
+     Kopf- und Fusszeile werden wie im kleinen Player abgeschnitten. */
+  .kino-medium.ig {
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    width: min(540px, var(--platz-b), var(--platz-h) * 4 / 5);
+    aspect-ratio: 4 / 5;
+  }
+  .kino-medium.ig.quer {
+    width: min(540px, var(--platz-b), var(--platz-h) * 16 / 9);
+    aspect-ratio: 16 / 9;
+  }
+  .kino-medium.ig iframe {
+    position: absolute;
+    left: -2px;
+    top: -54px;
+    width: calc(100% + 4px);
+    height: calc(100% + 54px + 160px);
+    border: 0;
+  }
+  .kino-medium.ohne {
+    padding: 48px 32px;
+    border: 2px solid var(--rule);
+  }
+  .kino-medium.ohne a { color: var(--accent); font-family: var(--mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+  .kino-titel {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .kino button {
+    font-family: var(--mono);
+    font-size: 22px;
+    line-height: 1;
+    color: var(--ink);
+    background: transparent;
+    border: 2px solid var(--rule);
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+  }
+  .kino button:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+  .kino .kino-zu { position: absolute; top: 16px; right: 16px; }
+  .kino .kino-zurueck { grid-column: 1; margin: 0 clamp(8px, 3vw, 40px); }
+  .kino .kino-weiter  { grid-column: 3; margin: 0 clamp(8px, 3vw, 40px); }
+  @media (max-width: 640px) {
+    .kino[open] { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+    .kino-buehne { grid-column: 1; padding: 64px 12px 0; }
+    .kino-medium { --platz-h: calc(100dvh - 190px); --platz-b: calc(100vw - 24px); }
+    .kino .kino-zurueck, .kino .kino-weiter { grid-row: 2; grid-column: 1; margin: 16px 0 24px; }
+    .kino .kino-zurueck { justify-self: start; margin-left: 24px; }
+    .kino .kino-weiter  { justify-self: end;   margin-right: 24px; }
+  }
+  .player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  /* Instagram blendet über dem Video eine Kopfzeile mit Profil und
+     «Folgen»-Button ein und darunter eine Leiste mit Likes. Beides wird
+     weggeschnitten: das iframe wird höher gemacht und nach oben geschoben,
+     der Rahmen schneidet den Überstand ab. */
+  .player.ig iframe {
+    inset: auto;
+    top: -54px;
+    /* Instagram legt einen 1-px-Rahmen um den Beitrag; dadurch ist das Video
+       etwas schmaler und niedriger als unser Rahmen, und unten blitzte ein
+       heller Strich der Fusszeile durch. Den Player leicht breiter machen,
+       damit das Video den Rahmen ganz füllt. */
+    left: -2px;
+    width: calc(100% + 4px);
+    height: calc(100% + 54px + 128px);
+  }
+  .player-body {
+    /* Titel buendig zur Bildkante, da kein Rahmen mehr da ist. */
+    padding: 10px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .player-name {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 112, "wght" 700;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    /* Lange Titel werden einzeilig mit … gekuerzt, der volle Titel
+       steht im title-Attribut und erscheint beim Hovern. */
+    display: block;
+    width: 0;
+    min-width: 100%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .player-body a {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .player-body a:hover { color: var(--accent); }
+  .player-aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+  .gross-knopf {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  .gross-knopf:hover { color: var(--accent); }
+
+  /* Hinweis nur in der lokalen Dateivorschau (file://), nie auf der Website */
+  .local-hint { display: none; }
+  .local-preview .local-hint {
+    display: block;
+    border: 2px dashed var(--rule);
+    padding: 14px 16px;
+    margin-bottom: 20px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  /* ---------- photo gallery ---------- */
+
+  /* Zwei Spalten, in denen die Bilder ihrer eigenen Höhe folgen —
+     dadurch entstehen keine Lücken zwischen Hoch- und Querformaten. */
+  .gallery {
+    columns: 2;
+    column-gap: clamp(14px, 2.5vw, 28px);
+    margin-bottom: clamp(40px, 8vw, 88px);
+  }
+  .shot {
+    display: block;
+    margin: 0 0 clamp(14px, 2.5vw, 28px);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+  }
+  .shot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+  }
+
+  @media (max-width: 720px) {
+    .gallery { columns: 1; }
+  }
+
+  /* Kleine Serie (7 Bilder, niedrige Auflösung): zwei Reihen über die
+     volle Breite – oben 4, unten 3 Bilder. Raster mit 12 Spalten:
+     die ersten vier belegen je 3, die letzten drei je 4 Spalten. */
+  .gallery-klein {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(10px, 2vw, 20px);
+    margin: calc(-1 * clamp(26px, 6vw, 60px)) 0 clamp(40px, 8vw, 88px);
+  }
+  .gallery-klein .shot { margin: 0; grid-column: span 3; }
+  .gallery-klein .shot:nth-child(n+5) { grid-column: span 4; }
+  /* Schmal: 2 + 2 + 3 */
+  @media (max-width: 720px) {
+    .gallery-klein { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .gallery-klein .shot { grid-column: span 3; }
+    .gallery-klein .shot:nth-child(n+5) { grid-column: span 2; }
+  }
+
+  /* Zwei Bilder nebeneinander, damit sich die beiden Blicke in der Mitte
+     treffen. Deshalb stehen sie ausserhalb des Spalten-Rasters: dort waeren
+     sie untereinander gelandet. */
+  .paar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(14px, 2.5vw, 28px);
+    margin-bottom: clamp(14px, 2.5vw, 28px);
+  }
+  .paar figure { margin: 0; }
+  .paar img { display: block; width: 100%; height: auto; }
+  @media (max-width: 520px) {
+    .paar { grid-template-columns: 1fr; }
+  }
+
+  /* Der Knopf ganz unten steht mittig unter den Entwuerfen. */
+  .cta-zeile {
+    text-align: center;
+    margin: 0 0 clamp(40px, 8vw, 88px);
+  }
+
+  /* ---------- about ---------- */
+
+  .prose .prose-titel {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 2.2em 0 .6em;
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: clamp(28px, 5vw, 64px);
+    padding-bottom: clamp(40px, 8vw, 88px);
+  }
+  @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+
+  .prose p {
+    margin: 0 0 18px;
+    max-width: 62ch;
+    font-size: clamp(16.5px, 1.8vw, 19px);
+  }
+  /* Der erste Absatz ist der Vorspann und steht ganz in Halbfett.
+     Vorher galt das nur fuer die erste Zeile — was umbrach, fiel heraus. */
+  .prose p:first-child { font-weight: 600; }
+
+  /* Die rechte Spalte traegt nur noch die Fakten und beginnt oben. */
+  .about-spalte {
+    display: grid;
+    align-content: start;
+  }
+
+  .facts {
+    display: grid;
+    gap: 0;
+    align-content: start;
+    border-top: 2px solid var(--ink);
+  }
+  .fact {
+    display: grid;
+    gap: 4px;
+    padding-block: 14px;
+    border-bottom: 1.5px solid var(--rule);
+  }
+  .fact dt { font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .fact dd { margin: 0; font-size: 16px; }
+
+  .contact {
+    background: var(--accent);
+    color: var(--on-accent);
+    margin-bottom: clamp(40px, 8vw, 88px);
+    padding: clamp(26px, 4vw, 44px);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+  .contact h2 {
+    font-family: var(--display);
+    font-variation-settings: "wdth" 120, "wght" 850;
+    font-size: clamp(28px, 5vw, 52px);
+    text-transform: uppercase;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .contact a.ig {
+    font-family: var(--mono);
+    font-size: 14px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--on-accent);
+    padding: 12px 20px;
+    white-space: nowrap;
+    transition: background .12s linear, color .12s linear;
+  }
+  .contact a.ig:hover { background: var(--on-accent); color: var(--accent); }
+
+  /* ---------- Zurueck nach oben ----------
+     Erscheint erst, wenn wirklich weit gescrollt wurde, und liegt ueber
+     allem ausser der Sprungmarke. */
+  .top {
+    position: fixed;
+    right: clamp(16px, 3vw, 32px);
+    bottom: clamp(16px, 3vw, 32px);
+    z-index: 40;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: var(--paper-2);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: 0;
+    font-family: var(--display);
+    font-variation-settings: "wdth" 118, "wght" 800;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    translate: 0 10px;
+    transition: opacity .18s linear, translate .18s ease, visibility .18s,
+                background .12s linear, color .12s linear, border-color .12s linear;
+  }
+  .top.is-on {
+    opacity: 1;
+    visibility: visible;
+    translate: 0 0;
+  }
+  .top:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+
+  /* ---------- footer ---------- */
+
+  footer {
+    border-top: 2px solid var(--ink);
+  }
+  .foot-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 26px;
+    justify-content: space-between;
+    padding-block: 20px 30px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .foot-inner a { text-decoration: none; }
+  :root.start-page footer { display: none; }
+  .foot-inner a:hover { color: var(--accent); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+<style>
+  body { margin: 0; }
+  img { max-width: 100%; }
+  [hidden] { display: none !important; }
+</style>
+<style>
+  /* Code-Abfrage: Solange <html> die Klasse "gesperrt" trägt, ist nur
+     das Tor sichtbar. Der Code ist nur als SHA-256-Wert gespeichert. */
+  html.gesperrt body > :not(#tor) { display: none !important; }
+  html:not(.gesperrt) #tor { display: none; }
+  #tor {
+    min-height: 100vh; min-height: 100dvh;
+    display: grid; place-items: center;
+    padding: 24px; box-sizing: border-box;
+    background: var(--paper); color: var(--ink);
+  }
+  #tor form { width: min(100%, 360px); display: grid; gap: 14px; }
+  #tor .tor-name { font-family: var(--display); font-size: clamp(28px, 6vw, 40px); letter-spacing: .02em; text-transform: uppercase; margin: 0 0 6px; }
+  #tor .tor-name span { color: var(--accent); }
+  #tor label { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  #tor input {
+    font: inherit; font-size: 18px; padding: 12px 14px;
+    background: var(--paper-2); color: var(--ink);
+    border: 1px solid var(--rule); border-radius: 0;
+  }
+  #tor input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  #tor button {
+    font-family: var(--mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
+    padding: 13px 14px; border: 0; background: var(--accent); color: var(--on-accent);
+  }
+  #tor .tor-fehler { min-height: 1.4em; margin: 0; color: var(--accent); font-size: 14px; }
+</style>
+<script>
+  try { if (localStorage.getItem("portfolio-offen") === "2a37f742b99787236c8cbb3c87c2b397a5405c0bd8ff4a76a65717404dcf7167") document.documentElement.classList.remove("gesperrt"); } catch (e) {}
+</script>
+</head>
+<body>
+<div id="tor">
+  <form autocomplete="off">
+    <p class="tor-name">Siria Walker<span>.</span></p>
+    <label for="tor-code">Zugangscode</label>
+    <input id="tor-code" type="password" required autofocus>
+    <button type="submit">Öffnen</button>
+    <p class="tor-fehler" role="alert"></p>
+  </form>
+</div>
+<script>
+  (function () {
+    var SOLL = "2a37f742b99787236c8cbb3c87c2b397a5405c0bd8ff4a76a65717404dcf7167";
+    var form = document.querySelector("#tor form");
+    var feld = document.getElementById("tor-code");
+    var fehler = document.querySelector("#tor .tor-fehler");
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      var daten = new TextEncoder().encode(feld.value.trim());
+      var hash = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", daten)))
+        .map(function (b) { return b.toString(16).padStart(2, "0"); }).join("");
+      if (hash === SOLL) {
+        try { localStorage.setItem("portfolio-offen", hash); } catch (err) {}
+        document.documentElement.classList.remove("gesperrt");
+        window.scrollTo(0, 0);
+      } else {
+        fehler.textContent = "Der Code stimmt nicht.";
+        feld.select();
+      }
+    });
+  })();
+</script>
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a class="brand" href="#start">Siria Walker<span>.</span></a>
+    <nav class="pages" aria-label="Hauptnavigation">
+      <a href="#start">Start</a>
+      <a href="#fotografie">Fotografie</a>
+      <a href="#video">Video</a>
+      <a href="#ueber-mich">Über mich</a>
+    </nav>
+  </div>
+</header>
+
+<div id="schweif" aria-hidden="true"></div>
+
+
+<main id="inhalt" tabindex="-1">
+
+  <!-- ============ START ============ -->
+  <section class="page" id="page-start" aria-labelledby="t-start">
+    <div class="wrap hero">
+      <h1 class="big" id="t-start">Design,<br>Bild<em>&</em><br>Bewegung.</h1>
+    </div>
+
+    <div class="wrap">
+      <nav class="jump" aria-label="Bereiche">
+        <a href="#fotografie">
+          <strong>Fotografie</strong>
+          <span class="jump-note">3 Galerien</span>
+        </a>
+        <a href="#video">
+          <strong>Video</strong>
+          <span class="jump-note">16 Arbeiten</span>
+        </a>
+      </nav>
+    </div>
+  </section>
+
+  <!-- ============ FOTOGRAFIE ============ -->
+  <section class="page" id="page-fotografie" aria-labelledby="t-foto">
+    <div class="wrap page-head">
+      <h1 class="big" id="t-foto">Fotografie</h1>
+    </div>
+
+    <div class="wrap">
+      <div class="section-label"><span class="eyebrow">Galerie &mdash; Landschaft</span></div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="img/foto-03.jpg" alt="Blick von oben auf einen langgezogenen See mit grünen und gelben Feldern am Ufer" loading="lazy" width="2000" height="2667">
+        </figure>
+        <figure class="shot">
+          <img src="img/foto-08.jpg" alt="Türkiser See vor tiefblauem Himmel, davor weite Steppe" loading="lazy" width="2000" height="1500">
+        </figure>
+        <figure class="shot">
+          <img src="img/foto-02.jpg" alt="Berg aus bunten Gebetsfahnen und Tüchern neben einer Hinweistafel" loading="lazy" width="2000" height="1375">
+        </figure>
+        <figure class="shot">
+          <img src="img/foto-04.jpg" alt="Felsgipfel im Nebel über einem weiten Geröllfeld" loading="lazy" width="2000" height="1500">
+        </figure>
+        <figure class="shot">
+          <img src="img/foto-05.jpg" alt="Türkisfarbener Gletschersee vor einer steilen Felswand" loading="lazy" width="2000" height="1500">
+        </figure>
+        <figure class="shot">
+          <img src="img/foto-06.jpg" alt="Verzweigter Fluss in einem engen Tal, Wanderweg mit Steinmännern im Vordergrund" loading="lazy" width="2000" height="2667">
+        </figure>
+        <figure class="shot">
+          <img src="img/foto-07.jpg" alt="Weite Hochebene mit aufziehender Wolkenwand über sanften Bergrücken" loading="lazy" width="2000" height="1500">
+        </figure>
+        <figure class="shot">
+          <img src="img/foto-01.jpg" alt="Leuchtend gelbes Rapsfeld vor einer kahlen Bergkette unter dunklen Wolken" loading="lazy" width="2000" height="1500">
+        </figure>
+      </div>
+      <div class="section-label"><span class="eyebrow">AI-Sammlung</span></div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="img/ai-01.jpg" alt="Doppelbelichtung zweier Gesichter vor türkisem Grund: eine Frau mit weiss geschminktem Gesicht, roten Lippen und einer gemalten Narbe, daneben ein Mann mit Schleier, durchscheinend überlagert" loading="lazy" width="1600" height="1245">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-02.jpg" alt="Collage aus ausgeschnittenen, gestochenen Gesichtern im Profil und frontal, dicht ineinander gefügt vor schwarzem Grund" loading="lazy" width="1024" height="1024">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-03.jpg" alt="Bühnenmodell: ein Raum mit grünem Boden, Nebel und Scheinwerfern, Ranken an den Wänden, eine alte Tür, Holzschränke und ein pinker Block" loading="lazy" width="1024" height="1024">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-04.jpg" alt="Eine grüne, schwebende Schale mit blauem Wasser, darunter blaue Beine, darüber pinke Linien wie Rauch" loading="lazy" width="928" height="1232">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-05.jpg" alt="Blick in ein türkises Waschbecken mit bewegtem Wasser, darüber pinke Linienzeichnungen tanzender Figuren" loading="lazy" width="928" height="1232">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-06.jpg" alt="Gemalte Figur in rotem Kleid mit geschlossenen Augen, der Kopf voller Margeriten, Mund und Nase hinter einer weissen Schale verborgen" loading="lazy" width="1024" height="1024">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-07.jpg" alt="Grafische Figur aus ineinander geschlungenen Bändern in Rot, Orange, Creme und Blau vor dunkelblauem Grund" loading="lazy" width="1024" height="1024">
+        </figure>
+      </div>
+      <div class="gallery-klein">
+        <figure class="shot">
+          <img src="img/ai-09.jpg" alt="Frau in Pink, aus deren Mund ein türkises Tuch mit Spaghetti quillt" loading="lazy" width="320" height="256">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-10.jpg" alt="Frau beugt sich tief über einen Berg Spaghetti" loading="lazy" width="320" height="256">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-11.jpg" alt="Frau in rotem Pullover saugt Spaghetti von einer Gabel" loading="lazy" width="320" height="256">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-12.jpg" alt="Frau mit offenem Mund, Spaghetti fliessen aus einer Schale" loading="lazy" width="320" height="256">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-13.jpg" alt="Frau hält ein Nest aus Spaghetti mit Sauce vor den offenen Mund" loading="lazy" width="320" height="256">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-14.jpg" alt="Frau mit einem Mund voller Spaghetti" loading="lazy" width="320" height="256">
+        </figure>
+        <figure class="shot">
+          <img src="img/ai-15.jpg" alt="Frau saugt Spaghetti aus einer gelben Schüssel" loading="lazy" width="320" height="256">
+        </figure>
+      </div>
+
+      <div class="section-label"><span class="eyebrow">Galerie &mdash; Arbeitsalltag</span></div>
+      <div class="paar">
+        <figure>
+          <img src="img/work-03.jpg" alt="Eine Frau sitzt in einer orangen Sitznische mit dem Laptop auf dem Scho&szlig; und schaut l&auml;chelnd nach rechts" loading="lazy" width="960" height="640">
+        </figure>
+        <figure>
+          <img src="img/work-04.jpg" alt="Ein Mann sitzt mit Laptop in derselben orangen Nische und schaut l&auml;chelnd nach links &ndash; den beiden Blicken nach sitzen sie einander gegen&uuml;ber" loading="lazy" width="960" height="640">
+        </figure>
+      </div>
+      <div class="gallery">
+        <figure class="shot">
+          <img src="img/work-02.jpg" alt="Dieselben Tastaturen aus flacherem Winkel, dahinter der leuchtende Rechner und eine Gr&uuml;npflanze" loading="lazy" width="427" height="640">
+        </figure>
+        <figure class="shot">
+          <img src="img/work-06.jpg" alt="H&auml;nde tippen auf einem Laptop, davor ein Stapel bedruckter Bl&auml;tter mit einem Stift darauf" loading="lazy" width="960" height="640">
+        </figure>
+        <figure class="shot">
+          <img src="img/work-07.jpg" alt="Ein rotes Kartenetui und ein Smartphone liegen auf einem Notizbuch mit Stift, dahinter unscharf ein Arbeitsplatz" loading="lazy" width="960" height="640">
+        </figure>
+        <figure class="shot">
+          <img src="img/work-08.jpg" alt="Von hinten: eine Person mit Kopfh&ouml;rern vor einem gro&szlig;en Bildschirm, darauf eine Autowebsite mit einem gr&uuml;nen Elektroauto" loading="lazy" width="960" height="630">
+        </figure>
+      </div>
+
+      <div class="works">
+        <a class="work" href="https://safos.ch/" target="_blank" rel="noopener">
+          <span class="work-media">
+            <img src="img/teaser-safos.jpg" alt="Detail einer Sicherheitstür: grüner Türgriff und Schliessblech im Treppenhaus" loading="lazy" width="900" height="600">
+          </span>
+          <div>
+            <h2 class="work-title">SAFOS AG</h2>
+            <p class="work-desc">Bild- und Videowelt für den Schweizer Sicherheitstechnik-Hersteller: Produktion, Montage, Produkte und Referenzobjekte – über die gesamte Website hinweg im Einsatz.</p>
+          </div>
+          <span class="arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ VIDEOGRAFIE ============ -->
+  <section class="page" id="page-video" aria-labelledby="t-video">
+    <div class="wrap page-head">
+      <h1 class="big" id="t-video">Video</h1>
+      <p class="lead">Vom Imagefilm bis zum Social-Clip: Konzept, Dreh und Schnitt. Formate, die dort funktionieren, wo sie ausgespielt werden.</p>
+    </div>
+
+    <div class="wrap">
+
+      <p class="local-hint">Lokale Vorschau: Die Videos werden als Kacheln gezeigt. YouTube und Instagram erlauben das Einbetten nur über eine echte Web-Adresse — sobald die Seite auf einem Server liegt, laufen die Player direkt hier.</p>
+
+      <div class="section-label"><span class="eyebrow">Projektion</span></div>
+      <div class="haupt-reihe" data-gruppe="projektion">
+        <div class="section-desc">
+          <p>Videotechnik und Produktion für «Mamamorphose», ein Bachelor-Diplomprojekt von Luise Winter an der ZHdK. Die Clips zeigen Projektionen auf Tür und Fenster.</p>
+          <p><strong class="stueck">Mamamorphose</strong> – Die Kühlschränke surren. Sie kühlen und halten frisch, was irgendwann hineingelegt wurde. Chronisches bleibt haften, anderes glänzt weiter. Es wird hergerichtet und aufgetischt.</p>
+          <p>Das Stück handelt von Mutter-Tochter-Beziehungen. Das Video gibt dem Raum eine weitere Ebene: Die Bühne wird zum privaten Innenleben, das von aussen beobachtet wird. Die Projektion erweitert die Spielmöglichkeiten des Ensembles und ist ein wichtiger Teil der Dramaturgie.</p>
+        </div>
+        <div class="haupt-paar">
+          <div class="haupt-clip">
+            <div class="frame">
+              <button class="clip" type="button" data-nr="0" data-src="video/haupt.mp4" data-title="Recherche 20/21" aria-label="Recherche 20/21 gross ansehen, mit Ton">
+                <video src="video/haupt.mp4" poster="video/haupt.jpg" muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+                <img src="video/haupt.jpg" alt="" width="720" height="1280">
+                <span class="play" aria-hidden="true">▶</span>
+              </button>
+            </div>
+            <div class="player-body">
+              <span class="player-name">Recherche 20/21</span>
+            </div>
+          </div>
+          <div class="player haupt-neben">
+            <div class="frame">
+              <button class="clip" type="button" data-nr="4" data-src="video/clip-04.mp4" data-title="Recherche 4/21" aria-label="Recherche 4/21 gross ansehen">
+                <img src="video/clip-04.jpg" alt="" width="720" height="1280" loading="lazy">
+                <span class="play" aria-hidden="true">▶</span>
+              </button>
+            </div>
+            <div class="player-body">
+              <span class="player-name" title="Recherche 4/21">Recherche 4/21</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="players hochkant" data-gruppe="projektion">
+        <div class="player">
+          <div class="frame">
+            <button class="clip" type="button" data-nr="1" data-src="video/clip-01.mp4" data-title="Recherche 1/21" aria-label="Recherche 1/21 gross ansehen">
+              <img src="video/clip-01.jpg" alt="" width="720" height="1280" loading="lazy">
+              <span class="play" aria-hidden="true">▶</span>
+            </button>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Recherche 1/21">Recherche 1/21</span>
+          </div>
+        </div>
+        <div class="player">
+          <div class="frame">
+            <button class="clip" type="button" data-nr="2" data-src="video/clip-02.mp4" data-title="Recherche 2/21" aria-label="Recherche 2/21 gross ansehen">
+              <img src="video/clip-02.jpg" alt="" width="720" height="1280" loading="lazy">
+              <span class="play" aria-hidden="true">▶</span>
+            </button>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Recherche 2/21">Recherche 2/21</span>
+          </div>
+        </div>
+        <div class="player">
+          <div class="frame">
+            <button class="clip" type="button" data-nr="3" data-src="video/clip-03.mp4" data-title="Recherche 3/21" aria-label="Recherche 3/21 gross ansehen">
+              <img src="video/clip-03.jpg" alt="" width="720" height="1280" loading="lazy">
+              <span class="play" aria-hidden="true">▶</span>
+            </button>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Recherche 3/21">Recherche 3/21</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label"><span class="eyebrow">SwissSkills</span></div>
+      <p class="section-desc">Newsroom Viscom an den SwissSkills 2022: täglich neue Beiträge für Instagram. Einblicke hinter die Kamera und die Homestory über Goldmedaillen-Gewinnerin Jessica Wernli – samt Making-of.</p>
+      <div class="players vertical">
+        <div class="player ig quer" data-embed="https://www.instagram.com/p/Ck84pGGqy-L/embed/" data-title="Homestory: Jessica Wernli auf Instagram">
+          <div class="frame">
+            <a class="poster" href="https://www.instagram.com/p/Ck84pGGqy-L/" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf Instagram ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Homestory: Jessica Wernli">Homestory: Jessica Wernli</span>
+            <a href="https://www.instagram.com/p/Ck84pGGqy-L/" target="_blank" rel="noopener" aria-label="Homestory: Jessica Wernli auf Instagram öffnen">Instagram ↗</a>
+          </div>
+        </div>
+        <div class="player ig" data-embed="https://www.instagram.com/p/ClEsFnlqTP2/embed/" data-title="Making-of: Homestory Jessica Wernli auf Instagram">
+          <div class="frame">
+            <a class="poster" href="https://www.instagram.com/p/ClEsFnlqTP2/" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf Instagram ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Making-of: Homestory Jessica Wernli">Making-of: Homestory Jessica Wernli</span>
+            <a href="https://www.instagram.com/p/ClEsFnlqTP2/" target="_blank" rel="noopener" aria-label="Making-of: Homestory Jessica Wernli auf Instagram öffnen">Instagram ↗</a>
+          </div>
+        </div>
+        <div class="player ig" data-embed="https://www.instagram.com/p/CiSBd_wqqxx/embed/" data-title="Einblick in den Newsroom auf Instagram">
+          <div class="frame">
+            <a class="poster" href="https://www.instagram.com/p/CiSBd_wqqxx/" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf Instagram ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Einblick in den Newsroom">Einblick in den Newsroom</span>
+            <a href="https://www.instagram.com/p/CiSBd_wqqxx/" target="_blank" rel="noopener" aria-label="Einblick in den Newsroom auf Instagram öffnen">Instagram ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label"><span class="eyebrow">Dokumentation</span></div>
+      <p class="section-desc">Abschlussarbeit der gestalterischen Berufsmaturität: ein Dokumentarfilm, der sich kritisch mit unserem Strafsystem auseinandersetzt. Verschiedene Interviews bringen unterschiedliche Stimmen und Perspektiven zusammen. Dazu der Trailer zum Film.</p>
+      <div class="players landscape">
+        <div class="player" data-embed="https://www.youtube-nocookie.com/embed/q0jX4m6FblM" data-title="Eine kritische Auseinandersetzung mit unserem System und dessen Strafen auf YouTube">
+          <div class="frame">
+            <a class="poster" href="https://youtu.be/q0jX4m6FblM" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf YouTube ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Eine kritische Auseinandersetzung mit unserem System und dessen Strafen">Eine kritische Auseinandersetzung mit unserem System und dessen Strafen</span>
+            <a href="https://youtu.be/q0jX4m6FblM" target="_blank" rel="noopener" aria-label="Eine kritische Auseinandersetzung mit unserem System und dessen Strafen auf YouTube ansehen">YouTube ↗</a>
+          </div>
+        </div>
+        <div class="player" data-embed="https://www.youtube-nocookie.com/embed/NQXnKDDBKmw" data-title="Trailer – Eine kritische Auseinandersetzung mit unserem System und dessen Strafen auf YouTube">
+          <div class="frame">
+            <a class="poster" href="https://youtu.be/NQXnKDDBKmw" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf YouTube ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Trailer – Eine kritische Auseinandersetzung mit unserem System und dessen Strafen">Trailer – Eine kritische Auseinandersetzung mit unserem System und dessen Strafen</span>
+            <a href="https://youtu.be/NQXnKDDBKmw" target="_blank" rel="noopener" aria-label="Trailer – Eine kritische Auseinandersetzung mit unserem System und dessen Strafen auf YouTube ansehen">YouTube ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label"><span class="eyebrow">SAFOS</span></div>
+      <p class="section-desc">Produktvideo, das den Prozess in den Mittelpunkt stellt. Statt nur das Produkt zu zeigen, erklärt es den Ablauf dahinter – vor Ort im Betrieb, erzählt von einem Mitarbeitenden.</p>
+      <div class="players landscape einzeln">
+        <div class="player" data-embed="https://www.youtube-nocookie.com/embed/60OJZj_PZ-E" data-title="SAFOS auf YouTube">
+          <div class="frame">
+            <a class="poster" href="https://youtu.be/60OJZj_PZ-E" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf YouTube ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="SAFOS">SAFOS</span>
+            <a href="https://youtu.be/60OJZj_PZ-E" target="_blank" rel="noopener" aria-label="SAFOS auf YouTube ansehen">YouTube ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label"><span class="eyebrow">deepico</span></div>
+      <p class="section-desc">Vorstellungsvideos des Teams für Instagram: Mitarbeitende erzählen kurz, wer sie sind und was sie bei deepico machen – vom CTO bis zum IT-Support. Dazu ein kurzer Clip aus dem Arbeitsalltag.</p>
+      <div class="players vertical">
+        <div class="player ig" data-embed="https://www.instagram.com/p/C4sCd3tNGUq/embed/" data-title="Interview mit CTO Rodrigo auf Instagram">
+          <div class="frame">
+            <a class="poster" href="https://www.instagram.com/p/C4sCd3tNGUq/" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf Instagram ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Interview mit CTO Rodrigo">Interview mit CTO Rodrigo</span>
+            <a href="https://www.instagram.com/p/C4sCd3tNGUq/" target="_blank" rel="noopener" aria-label="Interview mit CTO Rodrigo auf Instagram öffnen">Instagram ↗</a>
+          </div>
+        </div>
+        <div class="player ig" data-embed="https://www.instagram.com/p/C0l_5XRNpxj/embed/" data-title="Willkommen, Claudia auf Instagram">
+          <div class="frame">
+            <a class="poster" href="https://www.instagram.com/p/C0l_5XRNpxj/" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf Instagram ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Willkommen, Claudia">Willkommen, Claudia</span>
+            <a href="https://www.instagram.com/p/C0l_5XRNpxj/" target="_blank" rel="noopener" aria-label="Willkommen, Claudia auf Instagram öffnen">Instagram ↗</a>
+          </div>
+        </div>
+        <div class="player ig" data-embed="https://www.instagram.com/p/ComLD5BqyJA/embed/" data-title="Silvan vor dem Go-Live auf Instagram">
+          <div class="frame">
+            <a class="poster" href="https://www.instagram.com/p/ComLD5BqyJA/" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf Instagram ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Silvan vor dem Go-Live">Silvan vor dem Go-Live</span>
+            <a href="https://www.instagram.com/p/ComLD5BqyJA/" target="_blank" rel="noopener" aria-label="Silvan vor dem Go-Live auf Instagram öffnen">Instagram ↗</a>
+          </div>
+        </div>
+        <div class="player ig" data-embed="https://www.instagram.com/p/CoZi07-qTGs/embed/" data-title="Nicolai, IT-Support Manager auf Instagram">
+          <div class="frame">
+            <a class="poster" href="https://www.instagram.com/p/CoZi07-qTGs/" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf Instagram ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Nicolai, IT-Support Manager">Nicolai, IT-Support Manager</span>
+            <a href="https://www.instagram.com/p/CoZi07-qTGs/" target="_blank" rel="noopener" aria-label="Nicolai, IT-Support Manager auf Instagram öffnen">Instagram ↗</a>
+          </div>
+        </div>
+        <div class="player ig" data-embed="https://www.instagram.com/p/CjX-KePKkcD/embed/" data-title="Take the lift to level C(ool) auf Instagram">
+          <div class="frame">
+            <a class="poster" href="https://www.instagram.com/p/CjX-KePKkcD/" target="_blank" rel="noopener">
+              <span class="play" aria-hidden="true">▶</span>
+              <span class="play-note">Auf Instagram ansehen</span>
+            </a>
+          </div>
+          <div class="player-body">
+            <span class="player-name" title="Take the lift to level C(ool)">Take the lift to level C(ool)</span>
+            <a href="https://www.instagram.com/p/CjX-KePKkcD/" target="_blank" rel="noopener" aria-label="Take the lift to level C(ool) auf Instagram öffnen">Instagram ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ============ ÜBER MICH ============ -->
+  <section class="page" id="page-ueber-mich" aria-labelledby="t-about">
+    <div class="wrap page-head">
+      <h1 class="big" id="t-about">Über<br>mich</h1>
+    </div>
+
+    <div class="wrap about-grid">
+      <div class="prose">
+        <p>Ich bin Siria. Ich fotografiere, drehe Filme und arbeite fürs Theater – mal auf der Bühne, mal mit der Kamera daneben.</p>
+        <p>Ausgebildet bin ich als Interactive Media Designerin EFZ, mit einer Leidenschaft für kreative Räume – Theater, Tanz, Kunst und alles, was Emotionen oder Gedanken auslöst.</p>
+        <h2 class="prose-titel">Theater</h2>
+        <p>Das Theater lässt mich nicht los. Mich fasziniert, dass dort alles gleichzeitig passiert und nichts zweimal gleich: ein Raum, ein paar Körper, etwas Licht – und plötzlich glaubt man an eine ganze Welt. Was auf der Bühne geschieht, lässt sich nicht zurückspulen und nicht nachbearbeiten. Genau das macht es so lebendig.</p>
+        <p>Seit 2022 stehe ich selbst auf der Bühne. Im Tanzhaus Zürich habe ich bei «Schillern» und «Flirren» im Ensemble gespielt und bei Bühnenbild, Choreografie und Regie mitgestaltet. 2024 folgte mit «Trauma» meine eigene Performance, 2026 «Und dann setzt das Orchester ein.» an der Bühne Aarau. Gerade mache ich die Videotechnik für «Mamamorphose», ein Bachelor-Diplomprojekt von Luise Winter an der ZHdK.</p>
+        <p>Dort kommen meine Welten zusammen: Bühne und Video. Die Projektion wird Teil des Raums – fast eine weitere Figur, die mitspielt.</p>
+        <h2 class="prose-titel">Und sonst</h2>
+        <p>Was ich nicht mache: Dinge hübscher aussehen lassen, als sie sind.</p>
+        <p>Am liebsten arbeite ich da, wo der Inhalt ernst ist und niemand damit rechnet, dass es schön wird. Oder da, wo es albern ist und niemand damit rechnet, dass es dann doch etwas anrührt.</p>
+      </div>
+
+      <div class="about-spalte">
+        <dl class="facts">
+        <div class="fact">
+          <dt>Disziplinen</dt>
+          <dd>Video, Animation, Fotografie, Kunst</dd>
+        </div>
+        <div class="fact">
+          <dt>Bühne</dt>
+          <dd>Mamamorphose – Videotechnik, Bachelor-Diplomprojekt von Luise Winter, ZHdK<br>Und dann setzt das Orchester ein. – Bühne Aarau, 2026<br>Trauma – eigene Performance, 2024<br>Flirren – Tanzhaus Zürich, 2023<br>Schillern – Tanzhaus Zürich, 2022</dd>
+        </div>
+        <div class="fact">
+          <dt>Programme</dt>
+          <dd>Adobe Premiere, After Effects, Lightroom, Photoshop, Figma, Claude Code, MadMapper</dd>
+        </div>
+        <div class="fact">
+          <dt>Sprachen</dt>
+          <dd>Deutsch, Englisch, Französisch</dd>
+        </div>
+        </dl>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="contact">
+        <h2>Lust auf ein Projekt?</h2>
+        <a class="ig" href="https://www.instagram.com/sirius_walker_001/" target="_blank" rel="noopener">Instagram → @sirius_walker_001</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <span>Siria Walker — Portfolio</span>
+    <span><a href="https://www.instagram.com/sirius_walker_001/" target="_blank" rel="noopener">@sirius_walker_001</a></span>
+    <span>© 2026</span>
+  </div>
+</footer>
+
+<button class="top" type="button" aria-label="Zurück nach oben">↑</button>
+
+<script>
+  (function () {
+    var PAGES = {
+      "start":       { el: "page-start",       label: "Start" },
+      "fotografie":  { el: "page-fotografie",  label: "Fotografie" },
+      "video":       { el: "page-video",       label: "Video" },
+      "ueber-mich":  { el: "page-ueber-mich",  label: "Über mich" }
+    };
+
+    var links = Array.prototype.slice.call(document.querySelectorAll('nav.pages a'));
+
+    function show(key, doScroll) {
+      /* Alte Links auf #social-media führen weiterhin auf «Video». */
+      if (key === "social-media") key = "video";
+      if (!PAGES[key]) key = "start";
+      Object.keys(PAGES).forEach(function (k) {
+        var el = document.getElementById(PAGES[k].el);
+        if (el) el.classList.toggle("is-on", k === key);
+      });
+      document.documentElement.classList.toggle("dark-page", key === "fotografie");
+      /* Auf der Startseite gibt es keinen Footer */
+      document.documentElement.classList.toggle("start-page", key === "start");
+      var navKey = PAGES[key].parent || key;
+      links.forEach(function (a) {
+        if (a.getAttribute("href") === "#" + navKey) {
+          a.setAttribute("aria-current", "page");
+        } else {
+          a.removeAttribute("aria-current");
+        }
+      });
+      document.title = key === "start"
+        ? "Siria Walker Portfolio"
+        : PAGES[key].label + " — Siria Walker";
+      if (doScroll) window.scrollTo({ top: 0, behavior: "instant" in window ? "auto" : "auto" });
+    }
+
+    function current() {
+      return (location.hash || "#start").replace("#", "");
+    }
+
+    window.addEventListener("hashchange", function () {
+      show(current(), true);
+      /* Nach dem Seitenwechsel den Fokus auf die neue Überschrift setzen,
+         damit Screenreader und Tastatur am richtigen Ort weitermachen. */
+      var h = document.querySelector(".page.is-on h1");
+      if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+    });
+    show(current(), false);
+
+    /* ---- Video-Player einbetten, sobald externe Inhalte erlaubt sind ----
+       Auf einem normalen Webserver laufen die Player direkt in der Seite.
+       Wird das Einbetten blockiert (z. B. in einer Vorschau mit strenger CSP),
+       bleiben die anklickbaren Kacheln stehen. */
+    function mountPlayer(p) {
+      if (p.dataset.mounted) return;
+      p.dataset.mounted = "1";
+
+      var frameEl = p.querySelector(".frame");
+      var lade = document.createElement("span");
+      lade.className = "lade";
+      lade.setAttribute("aria-hidden", "true");
+      frameEl.appendChild(lade);
+
+      /* Erst anklopfen, dann einbetten: Der Test geht an genau die Adresse,
+         die auch der Player laedt. Scheitert er — Tracking-Schutz, Adblocker,
+         kein Netz —, bleibt die anklickbare Kachel stehen, statt dass ein
+         schwarzer Rahmen erscheint. */
+      fetch(p.getAttribute("data-embed"), { mode: "no-cors", credentials: "omit" })
+        .then(function () { einbetten(p, lade); })
+        .catch(function () { if (lade.parentNode) lade.parentNode.removeChild(lade); });
+    }
+
+    function einbetten(p, lade) {
+      (function () {
+        var frame = p.querySelector(".frame");
+        var poster = p.querySelector(".poster");
+        var f = document.createElement("iframe");
+        f.src = p.getAttribute("data-embed");
+        f.title = p.getAttribute("data-title") || "Video";
+        f.setAttribute("allow", "accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+        f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+        f.setAttribute("allowfullscreen", "");
+        f.setAttribute("scrolling", "no");
+
+        /* Der Player wird erst sichtbar, wenn er wirklich geladen hat.
+           Bleibt das Laden aus — etwa weil eine Vorschau fremde Inhalte
+           blockiert —, bleibt die anklickbare Kachel stehen statt eines
+           leeren Rahmens. */
+        function ladeWeg() {
+          if (lade && lade.parentNode) lade.parentNode.removeChild(lade);
+        }
+
+        /* Ein load-Ereignis heisst noch nicht, dass der Player wirklich da ist:
+           Wird der Inhalt blockiert, bleibt das leere Startdokument stehen und
+           feuert trotzdem load — das Ergebnis waere ein schwarzer Rahmen.
+           Erkennbar ist das am Zugriff: Auf ein echtes fremdes Dokument darf
+           die Seite nicht zugreifen. Klappt der Zugriff, steckt nichts drin. */
+        function echtGeladen(rahmen) {
+          try {
+            if (rahmen.contentDocument) return false;
+          } catch (e) {
+            return true;
+          }
+          return true;
+        }
+
+        var loaded = false;
+        f.addEventListener("load", function () {
+          if (!echtGeladen(f)) return;
+          loaded = true;
+          ladeWeg();
+          f.style.visibility = "visible";
+          if (poster) poster.style.display = "none";
+          p.classList.add("is-live");
+        });
+        f.style.visibility = "hidden";
+        frame.appendChild(f);
+
+        setTimeout(function () {
+          if (loaded) return;
+          ladeWeg();
+          if (f.parentNode) f.parentNode.removeChild(f);
+          if (poster) poster.style.display = "";
+          p.classList.remove("is-live");
+        }, 10000);
+      })();
+    }
+
+    /* Die Player werden geladen, sobald ihre Kachel in Sichtweite kommt.
+       So zaehlt das Zeitfenster oben erst ab dem echten Ladeversuch. */
+    function mountPlayers() {
+      var list = Array.prototype.slice.call(document.querySelectorAll(".player[data-embed]"));
+      if (!("IntersectionObserver" in window)) { list.forEach(mountPlayer); return; }
+      var io = new IntersectionObserver(function (eintraege) {
+        eintraege.forEach(function (e) {
+          if (e.isIntersecting) { mountPlayer(e.target); io.unobserve(e.target); }
+        });
+      }, { rootMargin: "600px 0px" });
+      list.forEach(function (p) { io.observe(p); });
+    }
+
+    /* Zwei Bedingungen müssen erfüllt sein:
+       1. Die Seite läuft über http/https. Beim Öffnen per Doppelklick (file://)
+          lehnt YouTube das Einbetten ab – «Error 153, Video player configuration
+          error». Dann bleiben die Kacheln stehen.
+       2. Externe Inhalte sind nicht durch eine CSP blockiert (z. B. in einer
+          Vorschau). Das prüft der Bild-Test unten. */
+    var served = location.protocol === "http:" || location.protocol === "https:";
+
+    if (!served) {
+      document.documentElement.classList.add("local-preview");
+    } else {
+      /* Kein Vorab-Test mehr auf youtube.com: Browser mit striktem
+         Tracking-Schutz (z. B. Firefox) blockieren so einen Test-Request,
+         obwohl die Player selbst laufen wuerden. Stattdessen entscheidet
+         jeder Player fuer sich, ob er geladen hat. */
+      mountPlayers();
+    }
+
+
+    /* ---- Zurueck nach oben ----
+       Der Knopf taucht erst nach anderthalb Bildschirmhoehen auf: vorher
+       ist der Weg nach oben kurz genug, dass er nur im Weg stuende. */
+    var hoch = document.querySelector(".top");
+    if (hoch) {
+      var pruefeHoch = function () {
+        hoch.classList.toggle("is-on", window.scrollY > window.innerHeight * 1.5);
+      };
+      window.addEventListener("scroll", pruefeHoch, { passive: true });
+      window.addEventListener("resize", pruefeHoch);
+      pruefeHoch();
+
+      hoch.addEventListener("click", function () {
+        var sanft = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: sanft ? "smooth" : "auto" });
+        /* Der Fokus wandert auf die Ueberschrift, damit Tastatur und
+           Screenreader nach dem Sprung am Seitenanfang weitermachen. */
+        var h = document.querySelector(".page.is-on h1");
+        if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+      });
+    }
+
+    /* ---- Spur hinter dem Zeiger ----
+       Die Flecken hängen nicht aneinander, sondern lesen aus einem
+       Positionsspeicher: Fleck i sitzt dort, wo der Zeiger vor i*ABSTAND
+       Bildern war. Dadurch sind die Abstände gleichmässig — eine Kette, in
+       der jeder Fleck dem vorigen träge folgt, reisst am langsamen Ende
+       auseinander — und die Spur folgt der tatsächlichen Mausbahn, auch um
+       Kurven. */
+    var schweif = document.getElementById("schweif");
+    var feineMaus = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (schweif && feineMaus && !ruhig) {
+      var ANZAHL = 56;
+      var ABSTAND = 2;                      /* jedes zweite Bild ein Fleck */
+      var TIEFE = ANZAHL * ABSTAND;
+
+      var punkte = [];
+      for (var i = 0; i < ANZAHL; i++) {
+        var t = i / (ANZAHL - 1);
+        var gr = 92 - t * 58;                             /* 92 px vorne, 34 px hinten */
+        var b = document.createElement("b");
+        b.style.width = b.style.height = gr.toFixed(0) + "px";
+        b.style.marginLeft = b.style.marginTop = (-gr / 2).toFixed(0) + "px";
+        /* Abstufung von kräftigerem zu hellerem Blau, als weicher
+           Radialverlauf statt blur() — das ist deutlich günstiger. */
+        var ton = "color-mix(in srgb, var(--spur-a) " + Math.round((1 - t) * 100) +
+                  "%, var(--spur-b))";
+        b.style.background = "radial-gradient(circle closest-side, " + ton +
+                             " 0%, transparent 70%)";
+        b.style.setProperty("--o", (0.42 - t * 0.31).toFixed(2));
+        schweif.appendChild(b);
+        punkte.push(b);
+      }
+
+      var hx = new Float64Array(TIEFE), hy = new Float64Array(TIEFE);
+      var kopf = 0, zx = 0, zy = 0;        /* Maus */
+      var sx = 0, sy = 0, vx = 0, vy = 0;  /* Stift und seine Geschwindigkeit */
+      var laeuft = false, leer = true;
+      var frostUhr = null, ruheUhr = null, leerUhr = null;
+      var kannTranslate = !!(window.CSS && CSS.supports && CSS.supports("translate", "1px 1px"));
+
+      function setze(el, x, y) {
+        if (kannTranslate) el.style.translate = x.toFixed(1) + "px " + y.toFixed(1) + "px";
+        else el.style.transform = "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
+      }
+
+      function takt() {
+        /* Der Stift hängt an einer gedämpften Feder statt direkt an der
+           Maus: er wird zur Maus gezogen und gebremst. Das nimmt das
+           Zittern roher Mauswerte heraus und gibt weiche An- und Ausläufe —
+           in den Speicher wandert der Stift, nicht die Maus. */
+        vx = (vx + (zx - sx) * 0.17) * 0.80;
+        vy = (vy + (zy - sy) * 0.17) * 0.80;
+        sx += vx;
+        sy += vy;
+
+        kopf = (kopf + 1) % TIEFE;
+        hx[kopf] = sx;
+        hy[kopf] = sy;
+
+        /* Jeder Fleck sitzt im Mittel aus vier benachbarten Stellen des
+           Speichers — das bügelt die letzten Zacken der Bahn aus. */
+        for (var i = 0; i < ANZAHL; i++) {
+          var j = kopf - i * ABSTAND + TIEFE * 2;
+          var mx = 0, my = 0;
+          for (var q = 0; q < 4; q++) {
+            var jj = (j - q) % TIEFE;
+            mx += hx[jj];
+            my += hy[jj];
+          }
+          setze(punkte[i], mx * 0.25, my * 0.25);
+        }
+        if (laeuft) requestAnimationFrame(takt);
+      }
+
+      document.addEventListener("mousemove", function (e) {
+        zx = e.clientX;
+        zy = e.clientY;
+        if (leer) {                         /* neu anfangen statt aus alter Lage springen */
+          sx = zx; sy = zy; vx = 0; vy = 0;
+          for (var m = 0; m < TIEFE; m++) { hx[m] = zx; hy[m] = zy; }
+          for (var n = 0; n < ANZAHL; n++) setze(punkte[n], zx, zy);
+          leer = false;
+        }
+        schweif.classList.add("is-on");
+        if (!laeuft) { laeuft = true; requestAnimationFrame(takt); }
+        clearTimeout(frostUhr);
+        clearTimeout(ruheUhr);
+        clearTimeout(leerUhr);
+        frostUhr = setTimeout(einfrieren, 150);   /* Spur stehen lassen */
+        ruheUhr = setTimeout(anhalten, 450);      /* dann als Ganzes ausblenden */
+      }, { passive: true });
+
+      /* Zwei Schritte beim Anhalten. Erst wird der Positionsspeicher nicht
+         mehr weitergeschrieben — die Spur bleibt liegen, wo sie gezogen
+         wurde, statt sich am Zeiger zu einem Knäuel zu sammeln. Kurz danach
+         blendet sie als Ganzes weg. */
+      function einfrieren() {
+        laeuft = false;
+      }
+
+      function anhalten() {
+        einfrieren();
+        schweif.classList.remove("is-on");
+        clearTimeout(leerUhr);
+        leerUhr = setTimeout(function () { leer = true; }, 700);
+      }
+
+      document.addEventListener("mouseleave", anhalten);
+      window.addEventListener("blur", anhalten);
+    }
+  })();
+</script>
+
+<dialog class="kino" aria-label="Video gross ansehen">
+  <button class="kino-zu" type="button" aria-label="Schliessen">✕</button>
+  <button class="kino-zurueck" type="button" aria-label="Vorheriges Video">←</button>
+  <div class="kino-buehne">
+    <div class="kino-medium"></div>
+    <span class="kino-titel"></span>
+  </div>
+  <button class="kino-weiter" type="button" aria-label="Nächstes Video">→</button>
+</dialog>
+
+<script>
+  /* Grossansicht für alle Videos: eigene Clips, YouTube und Instagram.
+     Eigene Clips öffnen per Klick aufs Vorschaubild, eingebettete Player
+     über den Knopf «Gross ansehen». Pfeiltasten oder Knöpfe blättern
+     innerhalb der Gruppe, Esc, ✕ oder ein Klick neben das Video schliessen. */
+  (function () {
+    var kino = document.querySelector(".kino");
+    if (!kino || !kino.showModal) return;
+    var medium = kino.querySelector(".kino-medium");
+    var titel = kino.querySelector(".kino-titel");
+    var liste = [], pos = 0, ausloeser = null;
+
+    function titelVon(el) {
+      if (el.classList.contains("clip")) return el.getAttribute("data-title");
+      var n = el.querySelector(".player-name");
+      return n ? n.textContent : "Video";
+    }
+
+    function zeige(i) {
+      pos = (i + liste.length) % liste.length;
+      var el = liste[pos];
+      medium.innerHTML = "";
+      medium.className = "kino-medium";
+
+      if (el.classList.contains("clip")) {
+        var v = document.createElement("video");
+        v.controls = true;
+        v.playsInline = true;
+        v.src = el.getAttribute("data-src");
+        v.poster = el.querySelector("img").getAttribute("src");
+        medium.appendChild(v);
+        v.play().catch(function () {});
+      } else {
+        var embed = el.getAttribute("data-embed");
+        var ig = el.classList.contains("ig");
+        var link = el.querySelector(".poster");
+        if (!el.classList.contains("is-live")) {
+          /* Einbetten blockiert (Tracking-Schutz, Adblocker): Link statt Player */
+          medium.classList.add("ohne");
+          var a = document.createElement("a");
+          a.href = link ? link.href : embed;
+          a.target = "_blank";
+          a.rel = "noopener";
+          a.textContent = ig ? "Auf Instagram ansehen ↗" : "Auf YouTube ansehen ↗";
+          medium.appendChild(a);
+        } else {
+          medium.classList.add(ig ? "ig" : "yt");
+          if (ig && el.classList.contains("quer")) medium.classList.add("quer");
+          var f = document.createElement("iframe");
+          f.src = ig ? embed : embed + (embed.indexOf("?") < 0 ? "?" : "&") + "autoplay=1&rel=0";
+          f.title = el.getAttribute("data-title") || titelVon(el);
+          f.setAttribute("allow", "autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture");
+          f.setAttribute("allowfullscreen", "");
+          f.setAttribute("scrolling", "no");
+          f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+          medium.appendChild(f);
+        }
+      }
+      titel.textContent = titelVon(el) + (liste.length > 1 ? "  ·  " + (pos + 1) + " / " + liste.length : "");
+    }
+
+    function oeffne(el, knopf) {
+      var g = el.closest("[data-gruppe]");
+      if (el.classList.contains("clip")) {
+        liste = Array.prototype.slice.call(g
+          ? document.querySelectorAll('[data-gruppe="' + g.getAttribute("data-gruppe") + '"] .clip')
+          : [el]);
+        liste.sort(function (x, y) { return (+x.getAttribute("data-nr") || 0) - (+y.getAttribute("data-nr") || 0); });
+      } else {
+        liste = Array.prototype.slice.call(el.closest(".players").querySelectorAll(".player[data-embed]"));
+        /* Läuft der kleine Player gerade, wird er angehalten, damit nicht
+           zwei Tonspuren gleichzeitig spielen. */
+        var klein = el.querySelector(".frame iframe");
+        if (klein) klein.src = klein.src;
+      }
+      ausloeser = knopf || el;
+      var l = document.querySelector(".haupt-clip video"); if (l) l.pause();
+      kino.showModal();
+      zeige(liste.indexOf(el));
+    }
+
+    document.querySelectorAll(".clip").forEach(function (b) {
+      b.addEventListener("click", function () { oeffne(b); });
+    });
+
+    /* Knopf «Gross ansehen» bei jedem eingebetteten Player */
+    document.querySelectorAll(".player[data-embed]").forEach(function (p) {
+      var body = p.querySelector(".player-body");
+      var link = body.querySelector("a");
+      var zeile = document.createElement("div");
+      zeile.className = "player-aktionen";
+      var k = document.createElement("button");
+      k.type = "button";
+      k.className = "gross-knopf";
+      k.innerHTML = 'Gross ansehen <span aria-hidden="true">⤢</span>';
+      k.setAttribute("aria-label", titelVon(p) + " gross ansehen");
+      k.addEventListener("click", function () { oeffne(p, k); });
+      zeile.appendChild(k);
+      if (link) zeile.appendChild(link);
+      body.appendChild(zeile);
+    });
+
+    kino.querySelector(".kino-zu").addEventListener("click", function () { kino.close(); });
+    kino.querySelector(".kino-zurueck").addEventListener("click", function () { zeige(pos - 1); });
+    kino.querySelector(".kino-weiter").addEventListener("click", function () { zeige(pos + 1); });
+    kino.addEventListener("click", function (e) { if (e.target === kino) kino.close(); });
+    kino.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft")  { e.preventDefault(); zeige(pos - 1); }
+      if (e.key === "ArrowRight") { e.preventDefault(); zeige(pos + 1); }
+    });
+    /* Das grosse Video läuft stumm als Schleife, solange es sichtbar ist.
+       Wer reduzierte Bewegung eingestellt hat, sieht nur das Standbild. */
+    var loop = document.querySelector(".haupt-clip video");
+    var ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (loop && !ruhig && "IntersectionObserver" in window) {
+      loop.closest(".clip").classList.add("laeuft");
+      new IntersectionObserver(function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting && !kino.open) loop.play().catch(function () {});
+          else loop.pause();
+        });
+      }, { threshold: 0.25 }).observe(loop);
+    }
+
+    kino.addEventListener("close", function () {
+      medium.innerHTML = "";
+      if (ausloeser) ausloeser.focus();
+      var l = document.querySelector(".clip.laeuft video");
+      if (l) {
+        var r = l.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < innerHeight) l.play().catch(function () {});
+      }
+    });
+  })();
+</script>
+</body>
+</html>
+<script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6aa72b1861df28000756295b" data-netlify-site-id="9a3d945e-d8ff-4603-8ebf-a7ae9f02938e" data-agent-runner-id="6aa72a2217e0442a8fa132ee"></script>
